@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remplaçable — l'affiche où seul le nom change</title>
+<meta name="description" content="Un générateur d'affiche de cabaret où une seule case change : le nom. Production personnelle liée à un exposé d'histoire sur Louise Weber, dite La Goulue.">
+<link rel="preload" href="fonts/abril-fatface-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap">
+    <strong>Remplaçable · Paris, Belle Époque</strong>
+    <nav aria-label="Sections">
+      <a href="#preuve">La preuve</a>
+      <a href="#louise">Louise Weber</a>
+      <a href="#limites">Limites</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Une production personnelle, en réponse à un exposé d'histoire</p>
+      <h1>Remplaçable</h1>
+      <p class="lead">À la Belle Époque, une affiche de cabaret suit toujours le même modèle : une salle, un horaire, un décor, <strong>et un nom</strong>. Ici, le modèle est fixe. Tapez un nom : l'affiche se recompose, <strong>et rien d'autre ne bouge</strong>.</p>
+
+      <div class="controls">
+        <label for="nom">Le nom en tête d'affiche</label>
+        <div class="row">
+          <input id="nom" type="text" maxlength="40" value="La Goulue" autocomplete="off" spellcheck="false" placeholder="Votre nom">
+          <button id="remplacer" class="btn" type="button">Remplacer</button>
+        </div>
+        <div class="chips" role="group" aria-label="Noms d'artistes de music-hall">
+          <button class="chip" type="button" data-nom="La Goulue" aria-pressed="true">La Goulue</button>
+          <button class="chip" type="button" data-nom="Jane Avril" aria-pressed="false">Jane Avril</button>
+          <button class="chip" type="button" data-nom="Yvette Guilbert" aria-pressed="false">Yvette Guilbert</button>
+          <button class="chip" type="button" data-nom="Mistinguett" aria-pressed="false">Mistinguett</button>
+          <button class="chip" id="chip-mine" type="button">Votre nom…</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">Choisissez un nom, ou tapez le vôtre.</p>
+      </div>
+
+      <pre class="code" aria-label="Le gabarit de l'affiche"><span class="cm">// le gabarit, en entier</span>
+affiche = gabarit(
+  <span class="fixed">salle   = "Grand cabaret",         // fixe</span>
+  <span class="fixed">horaire = "Tous les soirs",        // fixe</span>
+  <span class="fixed">décor   = "rayons, foule, cadre",  // fixe</span>
+  nom     = <span class="var" id="code-name">"La Goulue"</span>   <span class="cm">// ← seule variable</span>
+)</pre>
+      <div class="actions">
+        <button id="telecharger" class="btn ghost" type="button">Télécharger l'affiche (PNG)</button>
+      </div>
+    </div>
+
+    <figure class="poster-wrap">
+      <canvas id="poster" width="1000" height="1414" role="img" aria-label="Affiche fictive de cabaret : un panneau à rayons, un bandeau noir portant le nom choisi, une foule de silhouettes anonymes."></canvas>
+      <figcaption>Affiche générée par ce site. Gabarit original, dessiné pour l'occasion ; il ne copie aucune affiche réelle.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block alt" id="preuve">
+  <div class="wrap">
+    <span class="num">I · La preuve</span>
+    <h2>Le modèle existait déjà</h2>
+    <div class="col">
+      <p>Ce site n'invente pas l'idée : il la rend visible. En 1891, Henri de Toulouse-Lautrec réalise une affiche lithographique pour le Moulin Rouge, avec La Goulue en vedette. En 1893, il en réalise une autre, selon une formule voisine, pour Jane Avril, au Jardin de Paris. Même artiste, même technique, même principe : <em>un nom, une silhouette, un lieu</em>.</p>
+    </div>
+    <div class="tablewrap">
+    <table class="cmp">
+      <caption>Comparaison d'après les notices des musées (voir sources). Les lignes surlignées sont ce qui change.</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Affiche de 1891</th><th scope="col">Affiche de 1893</th></tr></thead>
+      <tbody>
+        <tr class="diff"><th scope="row">Artiste affichée</th><td>La Goulue</td><td>Jane Avril</td></tr>
+        <tr class="diff"><th scope="row">Lieu</th><td>Moulin Rouge</td><td>Jardin de Paris</td></tr>
+        <tr><th scope="row">Auteur de l'image</th><td>Toulouse-Lautrec</td><td>Toulouse-Lautrec</td></tr>
+        <tr><th scope="row">Technique</th><td>Lithographie en couleurs</td><td>Lithographie en couleurs</td></tr>
+        <tr><th scope="row">Principe</th><td>Une danseuse nommée, au centre, devant un public</td><td>Une danseuse nommée, au centre, devant un public</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="col">
+      <p>Le gabarit ci-dessus pousse cette logique à l'extrême, volontairement. Il ne prouve rien tout seul : c'est une <strong>illustration</strong>, pas une preuve. Elle sert à poser la question de l'exposé : <em>une vedette de music-hall est-elle une artiste, ou un objet de spectacle remplaçable ?</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="louise">
+  <div class="wrap">
+    <span class="num">II · Ce que le gabarit ne contient pas</span>
+    <h2>Louise Weber n'est pas une variable</h2>
+    <div class="life">
+      <figure class="poster2">
+        <canvas id="poster-weber" width="1000" height="1414" role="img" aria-label="Le même gabarit, avec le nom Louise Weber et la mention Clichy 1866, Paris 1929."></canvas>
+        <figcaption>Le même gabarit, avec son vrai nom.</figcaption>
+      </figure>
+      <div>
+        <div class="col"><p>Derrière « La Goulue », il y a une personne, née Louise Weber. Voici quelques repères de sa vie. Aucune de ces lignes n'a de place sur l'affiche.</p></div>
+        <ol class="timeline">
+          <li><span class="yr">1866</span>Naissance à Clichy, de parents d'origine alsacienne.<sup><a href="#s1">[1]</a></sup></li>
+          <li><span class="yr">Vers 1882</span>Elle travaille dans le Paris populaire avant de se produire dans les bals.<sup><a href="#s1">[1]</a></sup></li>
+          <li><span class="yr">1889–1891</span>Elle devient l'une des vedettes du Moulin Rouge, ouvert en 1889. Toulouse-Lautrec la représente sur l'affiche de 1891.<sup><a href="#s2">[2]</a></sup></li>
+          <li><span class="yr">1895</span>Elle quitte le Moulin Rouge et monte sa propre baraque de foire. Le succès ne dure pas.<sup><a href="#s1">[1]</a></sup></li>
+          <li class="lost"><span class="yr">1904 – 1907</span>Elle s'essaie à d'autres scènes, sans retrouver sa place d'avant.<sup><a href="#s1">[1]</a></sup></li>
+          <li class="lost"><span class="yr">1928</span>Elle vend des cigarettes devant le Moulin Rouge, selon plusieurs récits.<sup><a href="#s1">[1]</a></sup></li>
+          <li class="lost"><span class="yr">1929</span>Elle meurt à Paris. La date exacte varie selon les sources (1928 ou 1929).<sup><a href="#s1">[1]</a></sup></li>
+          <li><span class="yr">Aujourd'hui</span>On connaît l'image de La Goulue bien mieux que la femme qu'elle a été.</li>
+        </ol>
+        <p class="punch">Le gabarit a une case pour le nom. Il n'a pas de case pour tout cela.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="limites">
+  <div class="wrap">
+    <span class="num">III · Honnêteté</span>
+    <h2>Ce que ce site ne prouve pas</h2>
+    <div class="col">
+      <ul class="limits">
+        <li><strong>Un seul cas.</strong> Une affiche, deux artistes : cela illustre une logique, cela ne la démontre pas pour tout le music-hall.</li>
+        <li><strong>« Remplaçable » ne veut pas dire « sans pouvoir ».</strong> La Goulue a été très célèbre et bien payée ; elle a aussi pris des décisions, notamment en 1895. Le site montre la logique de l'industrie, pas l'absence de volonté de l'artiste.</li>
+        <li><strong>Le gabarit est un original.</strong> Il n'imite pas le style de Lautrec : il n'en garde que le principe (un nom, un lieu, un public).</li>
+        <li><strong>Aucun chiffre n'est inventé.</strong> Le temps affiché est celui du calcul réel dans votre navigateur, animation exclue.</li>
+        <li><strong>Des dates restent discutées</strong> (mort en 1928 ou 1929, par exemple) : elles sont signalées comme telles.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sources">
+  <div class="wrap">
+    <span class="num">IV · Références</span>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li id="s1">« La Goulue », notice biographique — <a href="https://fr.wikipedia.org/wiki/La_Goulue">Wikipédia (fr)</a> · <a href="https://en.wikipedia.org/wiki/La_Goulue">Wikipedia (en)</a>. À recouper avec les ouvrages et les archives cités dans ces articles.</li>
+      <li id="s2">Affiches de Toulouse-Lautrec (1891, 1893) — notices du <a href="https://collections.vam.ac.uk/">Victoria and Albert Museum</a> et du <a href="https://www.rijksmuseum.nl/en/rijksstudio">Rijksmuseum</a>.</li>
+      <li>Presse et documents d'époque — <a href="https://gallica.bnf.fr/">Gallica (BnF)</a>.</li>
+      <li>Polices : Abril Fatface, Playfair Display, Source Serif 4, sous licence SIL OFL (fichiers de licence dans <code>fonts/</code>).</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Production personnelle d'histoire — exposé sur Louise Weber, dite La Goulue. Lycée Louis-le-Grand, classe de Première.</p>
+    <p>Les affiches produites ici sont <strong>fictives</strong> ; l'imprimeur aussi. Aucune donnée n'est collectée : tout se calcule dans votre navigateur.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
