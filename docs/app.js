@@ -91,7 +91,7 @@
     g.fillStyle = C.red; g.font = "700 40px " + FONT_TXT;
     centerText(g, "CONCERT  ·  BAL  ·  TOUS LES SOIRS", 1192, 4);
     g.fillStyle = C.ink; g.font = "italic 400 22px " + FONT_TXT;
-    centerText(g, "Imprimerie fictive — affiche générée, sans valeur historique", 1230, 0);
+    centerText(g, "Affiche fictive, sans valeur historique", 1230, 0);
 
     // foule anonyme
     g.save();
@@ -316,7 +316,7 @@
 
     function replaceName(raw) {
       var name = clean(raw);
-      if (!name) { setStatus("Tapez un nom : c'est la seule case du gabarit."); input.focus(); return; }
+      if (!name) { setStatus("Tapez un nom, c'est la seule chose qui change."); input.focus(); return; }
       if (anim) cancelAnimationFrame(anim);
       codeName.textContent = '"' + name + '"';
       var finish = function () {
@@ -324,7 +324,7 @@
         render(cv, name);
         var ms = performance.now() - t0;
         prev = current; current = name; count++;
-        setStatus("<b>" + esc(name) + "</b> remplace " + esc(prev) + " en " + (ms < 1 ? "moins d'1" : ms.toFixed(0)) + " ms. Salle, horaire, décor : <b>inchangés</b>.");
+        setStatus("<b>" + esc(name) + "</b> remplace " + esc(prev) + ". Le reste de l'affiche n'a pas changé.");
         chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-nom") === name)); });
       };
       if (reduce) { finish(); return; }
