@@ -64,6 +64,10 @@
     // disque vermillon central + étoile
     g.fillStyle = C.redB; g.beginPath(); g.arc(cx, cy - 20, 150, 0, Math.PI * 2); g.fill();
     g.lineWidth = 5; g.strokeStyle = C.ink; g.stroke();
+    dancer(g, 205, 690, 1.12, false);
+    gentleman(g, 118, 700, 1.0, false);
+    lady(g, 800, 700, 1.0, true);
+    gentleman(g, 905, 700, 0.9, true);
     g.restore();
     g.lineWidth = 6; g.strokeStyle = C.ink; g.strokeRect(px, py, pw, ph);
 
@@ -105,6 +109,81 @@
       g.restore();
     });
     return c;
+  }
+
+
+  // ---------- Silhouettes à plat (originales, dans l'esprit des aplats de la lithographie) ----------
+  function limb(g, pts, w) {
+    g.lineWidth = w; g.lineCap = "round"; g.lineJoin = "round";
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.stroke();
+  }
+  function poly(g, pts) {
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.closePath(); g.fill();
+  }
+  // danseuse, jambe levée
+  function dancer(g, x, y, s, flip) {
+    g.save(); g.translate(x, y); g.scale((flip ? -1 : 1) * s, s);
+    g.fillStyle = C.ink; g.strokeStyle = C.ink;
+    limb(g, [[-8, -108], [-14, -50], [-16, -6]], 18);           // jambe d'appui
+    g.beginPath(); g.ellipse(-8, -2, 19, 7, 0, 0, Math.PI * 2); g.fill();
+    limb(g, [[8, -132], [62, -192], [100, -252]], 17);          // jambe levée
+    g.beginPath(); g.ellipse(108, -262, 18, 7, -1.0, 0, Math.PI * 2); g.fill();
+    // jupons : forme évasée, ourlet à festons
+    var sk = [[-14, -158], [16, -158], [44, -134], [74, -112]];
+    for (var i = 0; i <= 8; i++) sk.push([70 - i * 18, -96 + Math.sin(i * 1.4) * 9]);
+    sk.push([-76, -118]); sk.push([-44, -150]);
+    poly(g, sk);
+    g.fillStyle = C.paper2;                                       // liseré clair d'un jupon
+    g.beginPath(); g.moveTo(-72, -104); for (var k = 0; k <= 7; k++) g.lineTo(-72 + k * 21, -96 + Math.sin(k * 1.4) * 8); g.lineTo(78, -100); g.lineWidth = 3; g.strokeStyle = C.paper2; g.stroke();
+    g.fillStyle = C.ink; g.strokeStyle = C.ink;
+    poly(g, [[-18, -154], [18, -154], [12, -222], [-12, -222]]);  // buste
+    limb(g, [[-8, -214], [-52, -236], [-66, -280]], 11);          // bras levé
+    limb(g, [[8, -214], [46, -196], [66, -170]], 12);             // bras sur la jupe
+    g.beginPath(); g.arc(0, -246, 17, 0, Math.PI * 2); g.fill();  // tête
+    g.beginPath(); g.arc(-12, -256, 12, 0, Math.PI * 2); g.fill();// chignon
+    g.fillStyle = C.red; g.beginPath(); g.ellipse(2, -262, 22, 7, -0.2, 0, Math.PI * 2); g.fill(); // ruban rouge
+    g.restore();
+  }
+  // monsieur en haut-de-forme et canne
+  function gentleman(g, x, y, s, flip) {
+    g.save(); g.translate(x, y); g.scale((flip ? -1 : 1) * s, s);
+    g.fillStyle = C.ink; g.strokeStyle = C.ink;
+    limb(g, [[-10, -118], [-13, -4]], 20); limb(g, [[10, -118], [15, -4]], 20);
+    g.beginPath(); g.ellipse(-14, -1, 17, 6, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(18, -1, 17, 6, 0, 0, Math.PI * 2); g.fill();
+    poly(g, [[-24, -230], [24, -230], [34, -110], [-34, -110]]);   // redingote
+    poly(g, [[-34, -150], [34, -150], [52, -96], [-52, -96]]);     // basques
+    limb(g, [[-22, -222], [-40, -170], [-34, -130]], 11);
+    limb(g, [[22, -222], [46, -180], [62, -150]], 11);
+    limb(g, [[62, -150], [70, -4]], 5);                            // canne
+    g.beginPath(); g.arc(70, -152, 7, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(0, -252, 15, 0, Math.PI * 2); g.fill();   // tête
+    g.fillRect(-4, -240, 8, 14);
+    g.fillRect(-15, -300, 30, 46);                                 // haut-de-forme
+    g.fillRect(-26, -258, 52, 7);
+    g.fillStyle = C.red; g.fillRect(-15, -270, 30, 6);
+    g.restore();
+  }
+  // dame au grand chapeau à plume
+  function lady(g, x, y, s, flip) {
+    g.save(); g.translate(x, y); g.scale((flip ? -1 : 1) * s, s);
+    g.fillStyle = C.ink; g.strokeStyle = C.ink;
+    poly(g, [[-16, -170], [16, -170], [14, -222], [-14, -222]]);   // corsage
+    var sk = [[-14, -172], [14, -172], [44, -130], [64, -40], [40, -2], [-40, -2], [-62, -44], [-70, -78], [-44, -140]];
+    poly(g, sk);
+    g.beginPath(); g.ellipse(-58, -60, 26, 38, 0.3, 0, Math.PI * 2); g.fill(); // faux-cul
+    limb(g, [[-12, -214], [-40, -186], [-30, -160]], 10);
+    limb(g, [[12, -214], [36, -186], [30, -162]], 10);
+    g.beginPath(); g.arc(0, -244, 16, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(0, -256, 46, 13, -0.12, 0, Math.PI * 2); g.fill(); // chapeau
+    g.beginPath(); g.ellipse(-4, -272, 20, 14, 0, Math.PI, 0); g.fill();
+    g.lineWidth = 6; g.lineCap = "round"; g.strokeStyle = C.red;     // plume
+    g.beginPath(); g.moveTo(14, -272); g.quadraticCurveTo(58, -312, 70, -262); g.stroke();
+    g.restore();
   }
 
   function star(g, x, y, R, r, n, fill, stroke) {
