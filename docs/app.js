@@ -64,7 +64,6 @@
     // disque vermillon central + étoile
     g.fillStyle = C.redB; g.beginPath(); g.arc(cx, cy - 20, 150, 0, Math.PI * 2); g.fill();
     g.lineWidth = 5; g.strokeStyle = C.ink; g.stroke();
-    star(g, cx, cy - 20, 92, 38, 8, C.paper2, C.ink);
     g.restore();
     g.lineWidth = 6; g.strokeStyle = C.ink; g.strokeRect(px, py, pw, ph);
 
@@ -88,7 +87,7 @@
     g.fillStyle = C.red; g.font = "700 40px " + FONT_TXT;
     centerText(g, "CONCERT  ·  BAL  ·  TOUS LES SOIRS", 1192, 4);
     g.fillStyle = C.ink; g.font = "italic 400 22px " + FONT_TXT;
-    centerText(g, "Composée par Saul · exposé d'histoire, 2026 · affiche fictive", 1230, 0);
+    centerText(g, "Imprimerie fictive — affiche générée, sans valeur historique", 1230, 0);
 
     // foule anonyme
     g.save();
@@ -174,8 +173,17 @@
     });
     return best;
   }
+  function initials(t) {
+    var w = t.split(/\s+/).filter(Boolean), keep = w.filter(function (x, i) { return i === 0 || x.length > 2; });
+    return keep.slice(0, 3).map(function (x) { return x.charAt(0); }).join("");
+  }
   function drawName(g, text, sub) {
     var t = text.toUpperCase();
+    var ini = initials(t), isz = ini.length > 2 ? 96 : 120;
+    g.fillStyle = C.paper2; g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = "400 " + isz + "px " + FONT_NAME;
+    g.fillText(ini, W / 2, 545);
+    g.textBaseline = "alphabetic";
     var fit = fitName(g, t);
     var lh = fit.size * 1.04, total = lh * fit.lines.length;
     var top = BAND.y + (BAND.h - total) / 2 - (sub ? 14 : 0);
@@ -217,7 +225,7 @@
     var go = document.getElementById("remplacer");
     var dl = document.getElementById("telecharger");
     var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-nom]"));
-    var current = "La Goulue", count = 0, anim = null;
+    var current = "La Goulue", prev = "", count = 0, anim = null;
 
     cv.width = W; cv.height = H;
     render(cv, current);
@@ -236,8 +244,8 @@
         var t0 = performance.now();
         render(cv, name);
         var ms = performance.now() - t0;
-        current = name; count++;
-        setStatus("Nom remplacé : <b>" + esc(name) + "</b>. Affiche recomposée en " + (ms < 1 ? "moins d'1" : ms.toFixed(0)) + " ms (calcul seul, sans l'animation). Salle, horaire et décor : <b>inchangés</b>. Remplacements : " + count + ".");
+        prev = current; current = name; count++;
+        setStatus("<b>" + esc(name) + "</b> remplace " + esc(prev) + " en " + (ms < 1 ? "moins d'1" : ms.toFixed(0)) + " ms. Salle, horaire, décor : <b>inchangés</b>.");
         chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-nom") === name)); });
       };
       if (reduce) { finish(); return; }
