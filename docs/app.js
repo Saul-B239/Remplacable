@@ -88,7 +88,7 @@
     g.fillStyle = C.red; g.font = "700 40px " + FONT_TXT;
     centerText(g, "CONCERT  ·  BAL  ·  TOUS LES SOIRS", 1192, 4);
     g.fillStyle = C.ink; g.font = "italic 400 22px " + FONT_TXT;
-    centerText(g, "Imprimerie fictive — affiche générée, sans valeur historique", 1230, 0);
+    centerText(g, "Composée par Saul · exposé d'histoire, 2026 · affiche fictive", 1230, 0);
 
     // foule anonyme
     g.save();
